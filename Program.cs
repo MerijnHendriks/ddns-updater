@@ -16,7 +16,8 @@ namespace DDnsUpdater
             var ipv4 = await IpifyClient.GetPublicIPv4Async();
             var ipv6 = await IpifyClient.GetPublicIPv6Async();
 
-            LogIpAddresses(ipv4, ipv6);
+            Console.WriteLine($"Public IPv4: {ipv4 ?? "Not available"}");
+            Console.WriteLine($"Public IPv6: {ipv6 ?? "Not available"}");
 
             using var dnsClient = new HostingNlDnsClient(apiToken, domain);
             var records = await dnsClient.GetDnsZoneAsync();
@@ -53,12 +54,6 @@ namespace DDnsUpdater
             }
 
             return token;
-        }
-
-        private static void LogIpAddresses(string? ipv4, string? ipv6)
-        {
-            Console.WriteLine($"Public IPv4: {ipv4 ?? "Not available"}");
-            Console.WriteLine($"Public IPv6: {ipv6 ?? "Not available"}");
         }
 
         private static async Task UpdateIpv4RecordAsync(HostingNlDnsClient client, List<DnsRecord> records, string? ipAddress)
